@@ -1,0 +1,60 @@
+/* Demo-only styles: the welcome modal, the guided tour and the demo note. The app's own styles come from src/styles.css. */
+
+/* Keep a block's hover controls visible while the tour points at them. */
+.self.tour-show > .subrow { display: flex; }
+.self.tour-show .dots, .self.tour-show .ck { opacity: 1; color: var(--strong); }
+
+/* Covers the sidebar's "Saved on this device" line: in the demo nothing is saved. */
+.demo-note { position: fixed; left: 8px; bottom: 8px; width: 264px; z-index: 7; padding: 8px; font-size: 12px; line-height: 1.5; color: var(--muted); background: var(--sidebar); }
+.demo-note b { color: var(--text); font-weight: 600; }
+.demo-toast { position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); z-index: 85; background: var(--strong); color: #fff; padding: 8px 14px; border-radius: 6px; font-size: 14px; box-shadow: var(--shadow-dialog); max-width: min(560px, calc(100vw - 32px)); }
+
+.tour-fab { position: fixed; right: 18px; bottom: 18px; z-index: 65; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; min-height: 36px; border-radius: 18px; border: 0; background: #fff; color: var(--strong); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; box-shadow: var(--shadow-menu); }
+.tour-fab:hover { background: var(--sidebar); }
+
+.tour-ring { position: fixed; z-index: 40; pointer-events: none; border-radius: 9px; box-shadow: 0 0 0 2px #2383e2, 0 0 0 9999px rgba(15, 15, 15, 0.16); transition: left 0.18s ease, top 0.18s ease, width 0.18s ease, height 0.18s ease; display: none; }
+.tour-ring.over { z-index: 55; box-shadow: 0 0 0 2px #2383e2; }
+body.tour-modal::after { content: ""; position: fixed; inset: 0; background: rgba(15, 15, 15, 0.42); z-index: 75; }
+.tour-card { position: fixed; z-index: 80; width: 340px; max-width: calc(100vw - 24px); background: #fff; border-radius: 10px; box-shadow: var(--shadow-dialog); padding: 14px 16px 12px; display: none; font-size: 14px; line-height: 1.6; color: var(--text); }
+.tour-card h3 { margin: 4px 0; font-size: 15px; font-weight: 600; color: var(--strong); }
+.tour-card p { margin: 0; }
+.tour-card .tm { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.tour-card .tk { display: inline-flex; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid currentColor; align-items: center; justify-content: center; font-size: 11px; vertical-align: -3px; }
+.tc-top { display: flex; justify-content: space-between; align-items: center; }
+.tc-step { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.tc-skip { border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
+.tc-skip:hover { background: var(--hover); }
+.tc-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; min-height: 28px; }
+.tc-wait { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #2383e2; font-weight: 500; }
+.tc-wait .dot { width: 8px; height: 8px; border-radius: 50%; background: #2383e2; animation: tour-pulse 1.2s ease-in-out infinite; }
+@keyframes tour-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+.tour-card.modal { width: 640px; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%); padding: 28px 30px 24px; max-height: calc(100vh - 32px); overflow-y: auto; }
+.tour-card.modal h2 { margin: 6px 0 8px; font-size: 26px; font-weight: 700; color: var(--strong); letter-spacing: -0.01em; }
+.wl-badge { display: inline-block; font-size: 12px; font-weight: 500; background: var(--new-bg); color: var(--new-fg); padding: 1px 8px; border-radius: 4px; }
+.wl-lede { font-size: 15px; line-height: 1.65; margin: 0 0 18px; }
+.wl-states { display: flex; align-items: stretch; gap: 8px; margin-bottom: 16px; }
+.wl-s { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.45; }
+.wl-s b { color: var(--strong); font-size: 14px; }
+.wl-s span { color: var(--muted); }
+.wl-arrow { align-self: center; color: var(--faint); margin-top: -40px; }
+.sw { height: 52px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; margin-bottom: 4px; gap: 8px; }
+.sw.gen { border: 1.5px dashed #d6d5d2; color: var(--faint); }
+.sw.draft { background: var(--tint); color: #2b4c7e; }
+.sw.draft i { font-style: normal; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--faint); color: var(--faint); font-size: 10px; display: inline-flex; align-items: center; justify-content: center; }
+.sw.ink { background: #fff; box-shadow: rgba(15, 15, 15, 0.12) 0 0 0 1px; color: var(--strong); }
+.wl-note { font-size: 13px; color: var(--muted); line-height: 1.55; margin: 0 0 18px; padding: 10px 12px; background: var(--sidebar); border-radius: 6px; }
+.wl-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.wl-list { margin: 0 0 20px; padding-left: 1.2em; font-size: 14px; line-height: 1.7; }
+
+@media (max-width: 860px) {
+  .demo-note { display: none; }
+}
+@media (max-width: 719px) {
+  .tour-card:not(.modal) { left: 12px !important; right: 12px; top: auto !important; bottom: 12px; width: auto; }
+  .tour-card.modal { width: calc(100vw - 24px); padding: 22px 18px 18px; }
+  .wl-states { flex-direction: column; }
+  .wl-arrow { display: none; }
+  .sw { height: 40px; }
+  .tour-fab { bottom: 12px; right: 12px; }
+}
