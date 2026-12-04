@@ -4,6 +4,10 @@ A document-first learning workspace: start with a topic, get a short outline, gr
 
 Everything is stored on this machine, as JSON files in `./data/`. There are no accounts and no cloud sync.
 
+**[Try the interactive demo →](https://claude.ai/artifact/WDbXS2KuS2E8oGL4WtM5Se)** It runs in the browser with nothing to install. Its content was generated earlier by the real app and is preloaded, and a short guided tour walks you through it.
+
+[![Knowledge Explorer demo: an "ML Optimizer" topic with its outline in the sidebar and section bodies as summary tables](docs/images/demo.png)](https://claude.ai/artifact/WDbXS2KuS2E8oGL4WtM5Se)
+
 ## Run it
 
 Requires Node 20+.
