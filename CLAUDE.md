@@ -75,7 +75,7 @@ When a change alters UI behaviour, interaction, or scope, update the matching do
 - `docs/design/DESIGN.md` and `07-interaction-spec.html` for interaction rules;
 - the affected page mockup (`01-06*.html`) when a page's layout changes;
 - `README.md` when running instructions or "How it works" change;
-- the interactive demo (see below) when what a visitor would see or do in it changes.
+- the interactive demo, only when the developer asks (see below).
 
 Base doc updates on the code diff and on the running page, not on memory.
 
@@ -83,7 +83,7 @@ Base doc updates on the code diff and on the running page, not on memory.
 
 The README links a public demo at https://shuyangl.com/knowledge_explorer/demo/. It's `docs/demo/index.html`: one self-contained HTML page with preloaded content and an onboarding tour. GitHub Pages serves the `docs/` folder from `main` as-is (`docs/.nojekyll` turns off Jekyll), so it goes live when the PR that changes it merges. The design mockups are served the same way, under `/knowledge_explorer/design/`.
 
-The demo isn't built from the app's code. When a change alters what a visitor would see or do, regenerate it from scratch on the same branch:
+The demo isn't built from the app's code. Regenerate it only when the developer asks. A hook (`.claude/hooks/demo-check.sh`) stops `gh pr create` when the branch changes `src/` but not the demo; ask the developer then. If they say no, rerun the command prefixed with `KE_DEMO_CHECKED=1`. If yes, regenerate it from scratch on the same branch before opening the PR:
 1. Learn the app as it now works: read the PRD and `docs/design/`, and try the changed flows on a test instance (see "Test instance"). For realistic content, ask the developer which running app or topic to borrow from, and only read it; don't change their notes.
 2. Write a new `docs/demo/index.html` from scratch: an interactive copy of the app with preloaded content, plus an onboarding tour that explains the app's logic (a welcome screen, about 10 short steps where the visitor does each key action, and an end screen). Everything in English. No server, no external requests except pinned CDN libraries if needed.
 3. Check it against the real app, then walk the whole tour in a browser at desktop and phone widths and check the console for errors.
