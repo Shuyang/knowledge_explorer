@@ -1,6 +1,6 @@
-# Knowledge Explorer — UX design spec
+# Unfold Notes — UX design spec
 
-Companion to `../knowledge_explorer_prd.md` (product rules) and `../knowledge_explorer_examples.md`.
+Companion to `../unfold_notes_prd.md` (product rules) and `../unfold_notes_examples.md`.
 The PRD wins if anything here disagrees. The HTML files in this folder are **static mockups** (open `index.html`); treat them as visual reference, not production code.
 
 | File | Screen |

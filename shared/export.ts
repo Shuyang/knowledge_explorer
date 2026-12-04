@@ -27,7 +27,9 @@ const included = (scope: ExportScope, item: { lifecycle: string }) => scope === 
 // JSON
 // ---------------------------------------------------------------------------
 
-export const EXPORT_FORMAT = "knowledge-explorer";
+export const EXPORT_FORMAT = "unfold-notes";
+/** The format tag used before the app was renamed; still accepted on import. */
+const LEGACY_EXPORT_FORMAT = "knowledge-explorer";
 
 export function toJSON(doc: Doc, scope: ExportScope, now = nowIso()) {
   const blocks = Object.values(doc.blocks).filter((b) => included(scope, b));
@@ -91,7 +93,7 @@ const ItemZ = {
   updatedAt: z.string().optional(),
 };
 const ImportZ = z.object({
-  format: z.literal(EXPORT_FORMAT),
+  format: z.enum([EXPORT_FORMAT, LEGACY_EXPORT_FORMAT]),
   schemaVersion: z.number(),
   document: z.object({
     rootId: z.string(),
@@ -104,7 +106,7 @@ const ImportZ = z.object({
 /** Imports a JSON export as a new document (fresh document id; block ids preserved). */
 export function fromJSON(data: unknown): Doc {
   const parsed = ImportZ.safeParse(data);
-  if (!parsed.success) throw new Error("This file isn't a Knowledge Explorer JSON export");
+  if (!parsed.success) throw new Error("This file isn't an Unfold Notes JSON export");
   if (parsed.data.schemaVersion > SCHEMA_VERSION) throw new Error("This export was made by a newer version");
   const d = parsed.data.document;
   const now = nowIso();

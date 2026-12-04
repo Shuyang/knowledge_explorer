@@ -1,6 +1,6 @@
-# Worked Examples — AI-Native Knowledge Explorer & Notes
+# Worked Examples — Unfold Notes
 
-**Companion to:** [Product Requirements Document](knowledge_explorer_prd.md)  
+**Companion to:** [Product Requirements Document](unfold_notes_prd.md)  
 **Purpose:** Make the product behavior tangible, especially progressive discovery, block lifecycle, side links, and local persistence. These examples are **illustrative**. They are not a prescribed screen layout, fixed content taxonomy, or implementation plan.
 
 ## Conventions

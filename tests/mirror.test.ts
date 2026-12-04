@@ -34,7 +34,7 @@ describe("markdown mirror", () => {
   it("publishes only topics with inked notes, plus a README index", async () => {
     let doc = await newDoc("Ranking Losses");
     await ctx.mirror!.idle();
-    expect(await files()).toEqual([".knowledge-explorer.json", "README.md"]);
+    expect(await files()).toEqual([".unfold-notes.json", "README.md"]);
     expect(await read("README.md")).toContain("_No notes yet._");
 
     doc = ink(doc, [section(doc)]);
@@ -80,5 +80,14 @@ describe("markdown mirror", () => {
     await ctx.mirror!.idle();
     expect((await files()).filter((f) => f.endsWith("-2.md"))).toEqual([]);
     expect(await read("keep.md")).toBe("mine\n");
+  });
+
+  it("takes over the manifest written before the rename, then removes it", async () => {
+    await ctx.mirror!.idle();
+    await rm(join(md, ".unfold-notes.json"));
+    await writeFile(join(md, ".knowledge-explorer.json"), JSON.stringify({ files: ["README.md", "old-topic.md"] }));
+    await writeFile(join(md, "old-topic.md"), "stale\n");
+    await ctx.mirror!.sync();
+    expect(await files()).toEqual([".unfold-notes.json", "README.md"]);
   });
 });

@@ -211,6 +211,13 @@ describe("export (AC13)", () => {
     expect(validate(fromJSON(JSON.parse(JSON.stringify(inkedOnly))))).toEqual([]);
   });
 
+  it("JSON import accepts exports made before the rename to Unfold Notes", () => {
+    const { doc } = lossDoc();
+    const legacy = { ...JSON.parse(JSON.stringify(toJSON(doc, "all"))), format: "knowledge-explorer" };
+    expect(Object.keys(fromJSON(legacy).blocks).sort()).toEqual(Object.keys(doc.blocks).sort());
+    expect(() => fromJSON({ ...legacy, format: "something-else" })).toThrow("Unfold Notes");
+  });
+
   it("Markdown lists inked notes and relations under Related concepts", () => {
     const { doc, rank, rep } = lossDoc();
     let d = createLink(doc, "pairwise", "contrastive", { title: "How are they different?", body: "Rel body" }, { id: "L" });

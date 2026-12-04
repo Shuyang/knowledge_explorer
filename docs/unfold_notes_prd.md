@@ -1,4 +1,4 @@
-# PRD — AI-Native Knowledge Explorer & Notes
+# PRD — Unfold Notes
 
 **Status:** MVP product requirements  
 **Version:** 1.3 (terminology: "Pin" renamed to "Ink"; ink order: parents and side-link endpoints first)  
@@ -233,7 +233,7 @@ These are genuine choices to resolve during design/engineering rather than presc
 
 ## 13. Worked examples
 
-See **[Worked Examples — Knowledge Explorer](knowledge_explorer_examples.md)** for detailed, illustrative user journeys covering:
+See **[Worked Examples — Unfold Notes](unfold_notes_examples.md)** for detailed, illustrative user journeys covering:
 
 1. **ML Loss Functions:** outline creation, invisible prefetched blocks, one-block exploration, formula-level granularity, editing, and selective inking.
 2. **Contrastive vs. Pairwise Loss:** a substantive side link, further exploration, independent lifecycle, and preservation in exports.

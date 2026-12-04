@@ -1,6 +1,6 @@
-# Knowledge Explorer
+# Unfold Notes
 
-A local-first, document-first learning workspace. The source of truth for behaviour is `docs/knowledge_explorer_prd.md` (PRD), plus `docs/design/` (UX: `DESIGN.md`, page mockups `01-06*.html`, and `07-interaction-spec.html`). Only the PRD's **MVP scope** is implemented. `README.md` covers running the app and how it works.
+A local-first, document-first learning workspace. The source of truth for behaviour is `docs/unfold_notes_prd.md` (PRD), plus `docs/design/` (UX: `DESIGN.md`, page mockups `01-06*.html`, and `07-interaction-spec.html`). Only the PRD's **MVP scope** is implemented. `README.md` covers running the app and how it works.
 
 ## Layout
 
@@ -12,7 +12,7 @@ A local-first, document-first learning workspace. The source of truth for behavi
 - `server/` is the Express API, bound to 127.0.0.1.
   - `store.ts`: one JSON file per doc in `data/docs/`, written atomically.
   - `cache.ts`: Generated content and background prefetch.
-  - `mirror.ts`: optional Markdown mirror of the inked notes (`KE_MARKDOWN_DIR`).
+  - `mirror.ts`: optional Markdown mirror of the inked notes (`UNFOLD_MARKDOWN_DIR`).
   - `profile.ts`: the learner profile, read from `learner_profile.md` in the data folder.
   - `ai/`: `prompts.ts` (all prompt text, plus a generic `DEFAULT_LEARNER_PROFILE`), `anthropic.ts`, and `demo.ts`.
 - `src/` is the React 19 UI.
@@ -46,18 +46,18 @@ The PRD is the single source of truth for product behaviour; this file doesn't r
 - `npm test` runs vitest. `npm run typecheck` runs `tsc --noEmit`. Run both before you report a change as done.
 - `npm run dev` starts the API on :5175 and Vite on :5173, which proxies `/api`. `npm start` builds and then serves on :5175.
 - Environment variables:
-  - `KE_PROVIDER=demo` uses offline placeholder content, so no API key is needed.
-  - `KE_DATA_DIR` sets the data folder.
-  - `KE_PORT` sets the API port; Vite's proxy follows it.
-  - `KE_MARKDOWN_DIR` turns on the Markdown mirror into that folder.
-  - `KE_MODEL` and `KE_EFFORT` set the Claude model and effort level.
+  - `UNFOLD_PROVIDER=demo` uses offline placeholder content, so no API key is needed.
+  - `UNFOLD_DATA_DIR` sets the data folder.
+  - `UNFOLD_PORT` sets the API port; Vite's proxy follows it.
+  - `UNFOLD_MARKDOWN_DIR` turns on the Markdown mirror into that folder.
+  - `UNFOLD_MODEL` and `UNFOLD_EFFORT` set the Claude model and effort level.
 
 ## Test instance
 
 - Test against an isolated instance, never the default port (:5175) or `./data/`: a developer's own server and real notes may be there. Run the API and Vite on separate ports with a scratch data folder:
   ```bash
-  KE_PROVIDER=demo KE_PORT=5185 KE_DATA_DIR=<scratch>/data npx tsx server/index.ts
-  KE_PORT=5185 npx vite --port 5183 --strictPort
+  UNFOLD_PROVIDER=demo UNFOLD_PORT=5185 UNFOLD_DATA_DIR=<scratch>/data npx tsx server/index.ts
+  UNFOLD_PORT=5185 npx vite --port 5183 --strictPort
   ```
 - Stop only the processes you started.
 - After changing prompts, a running server must be restarted. Old prefetched content stays in `data/cache/` until it's deleted.
@@ -71,7 +71,7 @@ Typecheck and tests don't prove the UI works. Open the isolated instance in a br
 ## Keeping docs in sync
 
 When a change alters UI behaviour, interaction, or scope, update the matching docs **on the same branch**, so code and docs merge in one PR:
-- `docs/knowledge_explorer_prd.md` for requirements, scope, and acceptance criteria;
+- `docs/unfold_notes_prd.md` for requirements, scope, and acceptance criteria;
 - `docs/design/DESIGN.md` and `07-interaction-spec.html` for interaction rules;
 - the affected page mockup (`01-06*.html`) when a page's layout changes;
 - `README.md` when running instructions or "How it works" change;
@@ -81,9 +81,9 @@ Base doc updates on the code diff and on the running page, not on memory.
 
 ### Interactive demo
 
-The README links a public demo at https://shuyangl.com/knowledge_explorer/demo/. It's `docs/demo/index.html`: one self-contained HTML page with preloaded content and an onboarding tour. GitHub Pages serves the `docs/` folder from `main` as-is (`docs/.nojekyll` turns off Jekyll), so it goes live when the PR that changes it merges. The design mockups are served the same way, under `/knowledge_explorer/design/`.
+The README links a public demo at https://shuyangl.com/unfold-notes/demo/. It's `docs/demo/index.html`: one self-contained HTML page with preloaded content and an onboarding tour. GitHub Pages serves the `docs/` folder from `main` as-is (`docs/.nojekyll` turns off Jekyll), so it goes live when the PR that changes it merges. The design mockups are served the same way, under `/unfold-notes/design/`.
 
-The demo isn't built from the app's code. Regenerate it only when the developer asks. A hook (`.claude/hooks/demo-check.sh`) stops `gh pr create` when the branch changes `src/` but not the demo; ask the developer then. If they say no, rerun the command prefixed with `KE_DEMO_CHECKED=1`. If yes, regenerate it from scratch on the same branch before opening the PR:
+The demo isn't built from the app's code. Regenerate it only when the developer asks. A hook (`.claude/hooks/demo-check.sh`) stops `gh pr create` when the branch changes `src/` but not the demo; ask the developer then. If they say no, rerun the command prefixed with `UNFOLD_DEMO_CHECKED=1`. If yes, regenerate it from scratch on the same branch before opening the PR:
 1. Learn the app as it now works: read the PRD and `docs/design/`, and try the changed flows on a test instance (see "Test instance"). For realistic content, ask the developer which running app or topic to borrow from, and only read it; don't change their notes.
 2. Write a new `docs/demo/index.html` from scratch: an interactive copy of the app with preloaded content, plus an onboarding tour that explains the app's logic (a welcome screen, about 10 short steps where the visitor does each key action, and an end screen). Everything in English. No server, no external requests except pinned CDN libraries if needed.
 3. Check it against the real app, then walk the whole tour in a browser at desktop and phone widths and check the console for errors.

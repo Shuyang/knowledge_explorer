@@ -1,12 +1,12 @@
-# Knowledge Explorer
+# Unfold Notes
 
-A document-first learning workspace: start with a topic, get a short outline, grow it one block at a time, and **ink** the blocks you want to keep as notes. This is the MVP described in [`docs/knowledge_explorer_prd.md`](docs/knowledge_explorer_prd.md), following the UX in [`docs/design/`](docs/design/DESIGN.md) ([view the screen mockups](https://shuyangl.com/knowledge_explorer/design/)).
+A document-first learning workspace: start with a topic, get a short outline, grow it one block at a time, and **ink** the blocks you want to keep as notes. This is the MVP described in [`docs/unfold_notes_prd.md`](docs/unfold_notes_prd.md), following the UX in [`docs/design/`](docs/design/DESIGN.md) ([view the screen mockups](https://shuyangl.com/unfold-notes/design/)).
 
 Everything is stored on this machine, as JSON files in `./data/`. There are no accounts and no cloud sync.
 
-**[Try the interactive demo →](https://shuyangl.com/knowledge_explorer/demo/)** It runs in the browser with nothing to install: preloaded content, and a short guided tour that walks you through the app.
+**[Try the interactive demo →](https://shuyangl.com/unfold-notes/demo/)** It runs in the browser with nothing to install: preloaded content, and a short guided tour that walks you through the app.
 
-[![Knowledge Explorer demo: an "ML Optimizer" topic with its outline in the sidebar and section bodies as summary tables](docs/images/demo.png)](https://shuyangl.com/knowledge_explorer/demo/)
+[![Unfold Notes demo: an "ML Optimizer" topic with its outline in the sidebar and section bodies as summary tables](docs/images/demo.png)](https://shuyangl.com/unfold-notes/demo/)
 
 ## Run it
 
@@ -25,27 +25,29 @@ For development with hot reload, run `npm run dev` and open http://localhost:517
 | Variable | Default | Meaning |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | – | Turns on Claude generation. `ant auth login` profiles also work. |
-| `KE_PROVIDER` | auto | `anthropic` or `demo`. Without credentials, it falls back to `demo`. |
-| `KE_MODEL` | `claude-opus-5-5` | The Claude model to use. |
-| `KE_EFFORT` | `low` | Effort level (`low` … `max`). Low keeps each block fast and cheap. |
-| `KE_DATA_DIR` | `./data` | Where documents, settings, the learner profile and the prefetch cache live. |
-| `KE_MARKDOWN_DIR` | – | Optional. Keeps a Markdown copy of your inked notes in this folder (see below). |
-| `KE_PORT` | `5175` | Server port. The server binds to 127.0.0.1 only. |
+| `UNFOLD_PROVIDER` | auto | `anthropic` or `demo`. Without credentials, it falls back to `demo`. |
+| `UNFOLD_MODEL` | `claude-opus-5-5` | The Claude model to use. |
+| `UNFOLD_EFFORT` | `low` | Effort level (`low` … `max`). Low keeps each block fast and cheap. |
+| `UNFOLD_DATA_DIR` | `./data` | Where documents, settings, the learner profile and the prefetch cache live. |
+| `UNFOLD_MARKDOWN_DIR` | – | Optional. Keeps a Markdown copy of your inked notes in this folder (see below). |
+| `UNFOLD_PORT` | `5175` | Server port. The server binds to 127.0.0.1 only. |
+
+The app used to be called Knowledge Explorer. The old `KE_*` names still work for each variable, JSON exports from that time still import, and an existing mirror folder's `.knowledge-explorer.json` is taken over on the next sync.
 
 **AI:** With credentials, the app calls Claude through the Anthropic SDK, using structured JSON output and server-side refusal fallback (`fallbacks: "default"`). Without credentials, an **offline demo provider** writes clearly labelled placeholder text, so you can try every interaction without network access. Export always works offline.
 
 **Learner profile:** Claude writes for the learner described in `data/learner_profile.md`: who you are, what you're studying, and which languages to use for titles and body text. The server creates the file with a generic English default on first run. Edit it in any text editor; changes apply to the next generation, with no restart needed.
 
-**Publishing notes (Markdown mirror):** Set `KE_MARKDOWN_DIR` to a folder, typically a clone of a separate GitHub repo, and the server keeps it in sync with your notes:
+**Publishing notes (Markdown mirror):** Set `UNFOLD_MARKDOWN_DIR` to a folder, typically a clone of a separate GitHub repo, and the server keeps it in sync with your notes:
 
 - One file per topic (`learning-to-rank.md`), with only inked blocks and relations. Drafts and draft-only topics are left out. Math is written in GitHub's own syntax (`` $`…`$ `` and ` ```math ` blocks), so LaTeX like `\#` or `\{…\}` renders correctly there. GitHub also renders the tables and heading links.
 - A `README.md` index that links every topic, so the repo's front page lists your notes.
 - Files update about a second after each save. Deleting or renaming a topic removes or renames its file. A file's date only changes when its inked content does.
 - The server only writes files. You commit and push when you choose, e.g. `git -C <folder> add -A && git -C <folder> commit -m "Update notes" && git -C <folder> push`.
-- The server only changes files it created, which it records in `.knowledge-explorer.json`. If the folder already has its own `README.md`, the server leaves it alone.
+- The server only changes files it created, which it records in `.unfold-notes.json`. If the folder already has its own `README.md`, the server leaves it alone.
 
 ```bash
-KE_MARKDOWN_DIR=~/notes npm run dev
+UNFOLD_MARKDOWN_DIR=~/notes npm run dev
 ```
 
 **Interactive demo:** `docs/demo/index.html` is a single self-contained page made by Claude from the running app, with preloaded content and a guided tour. GitHub Pages serves the `docs/` folder from `main`, so the demo and the design mockups are online once a PR merges.

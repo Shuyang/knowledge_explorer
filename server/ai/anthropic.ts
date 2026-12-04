@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import type { BlockDraft, OutlineDraft } from "../../shared/model.ts";
+import { env } from "../env.ts";
 import type { GenContext, Snippet } from "../../shared/context.ts";
 import { AIError, type AIProvider } from "./types.ts";
 import { buildSystemPrompt, blockPrompt, outlinePrompt, relationPrompt, rewritePrompt } from "./prompts.ts";
@@ -28,8 +29,8 @@ export class AnthropicProvider implements AIProvider {
   constructor(
     /** Read on every request, so edits to the learner profile apply without a restart. */
     private profile: () => Promise<string>,
-    readonly model = process.env.KE_MODEL ?? "claude-opus-5-5",
-    private effort: Effort = (process.env.KE_EFFORT as Effort) ?? "low",
+    readonly model = env("MODEL") ?? "claude-opus-5-5",
+    private effort: Effort = (env("EFFORT") as Effort) ?? "low",
   ) {
     this.client = new Anthropic();
   }
