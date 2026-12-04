@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-const apiPort = Number(process.env.UNFOLD_PORT ?? process.env.KE_PORT ?? 5175);
+const apiPort = Number(process.env.UNFOLD_PORT ?? 5175);
 
 export default defineConfig({
   plugins: [react()],

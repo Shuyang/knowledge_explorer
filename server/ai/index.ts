@@ -3,7 +3,6 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { AnthropicProvider } from "./anthropic.ts";
 import { DemoProvider } from "./demo.ts";
-import { env } from "../env.ts";
 import type { AIProvider } from "./types.ts";
 
 /** True if the Anthropic SDK can find credentials (env var or an `ant auth login` profile). */
@@ -15,7 +14,7 @@ function hasAnthropicCredentials(): boolean {
 
 /** `profile` returns the current learner profile text (see server/profile.ts). */
 export function createProvider(profile: () => Promise<string>): AIProvider {
-  const choice = env("PROVIDER");
+  const choice = process.env.UNFOLD_PROVIDER;
   if (choice === "demo") return new DemoProvider();
   if (choice === "anthropic" || hasAnthropicCredentials()) return new AnthropicProvider(profile);
   return new DemoProvider();
