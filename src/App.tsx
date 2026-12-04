@@ -303,8 +303,8 @@ function Sidebar({
     <div className="sidebar-wrap">
       <nav className="sidebar" aria-label="Workspace">
         <div className="brand">
-          <span className="logo" aria-hidden="true">K</span>
-          Knowledge Explorer
+          <span className="logo" aria-hidden="true">U</span>
+          Unfold Notes
         </div>
         <a href="#/" className={`sb ${!activeId ? "active" : ""}`}>
           <Plus />
