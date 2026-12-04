@@ -4,7 +4,7 @@ A document-first learning workspace: start with a topic, get a short outline, gr
 
 Everything is stored on this machine, as JSON files in `./data/`. There are no accounts and no cloud sync.
 
-**[Try the interactive demo →](https://shuyangl.com/knowledge_explorer/demo/)** It runs in the browser with nothing to install. It's the real app's interface, with content the app generated earlier preloaded, and a short guided tour walks you through it.
+**[Try the interactive demo →](https://shuyangl.com/knowledge_explorer/demo/)** It runs in the browser with nothing to install: preloaded content, and a short guided tour that walks you through the app.
 
 [![Knowledge Explorer demo: an "ML Optimizer" topic with its outline in the sidebar and section bodies as summary tables](docs/images/demo.png)](https://shuyangl.com/knowledge_explorer/demo/)
 
@@ -48,7 +48,7 @@ For development with hot reload, run `npm run dev` and open http://localhost:517
 KE_MARKDOWN_DIR=~/notes npm run dev
 ```
 
-**Interactive demo:** `npm run build:demo` builds the demo into a single file, `docs/demo/index.html`, that runs with no server. It's committed, and GitHub Pages serves the `docs/` folder from `main`, so the demo (and the design mockups) are online once a PR merges. `npm run dev:demo` serves it with hot reload on http://localhost:5193. The demo is the real UI from `src/`. Its `/api` calls are answered in the browser by `demo/backend.ts`, using content the app generated earlier (`demo/content.json`). Anything that wasn't prepared gets a labelled placeholder. The welcome modal and guided tour are in `demo/tour.ts`.
+**Interactive demo:** `docs/demo/index.html` is a single self-contained page made by Claude from the running app, with preloaded content and a guided tour. GitHub Pages serves the `docs/` folder from `main`, so the demo and the design mockups are online once a PR merges.
 
 ## How it works
 
@@ -65,7 +65,6 @@ KE_MARKDOWN_DIR=~/notes npm run dev
 shared/   domain model + pure operations (ink rules, move, delete, validate), context building, export/import
 server/   Express API, JSON file store, Generated cache + background prefetch, AI providers (Claude, demo)
 src/      React UI (start page, document page, side peek, dialogs)
-demo/     interactive demo: in-browser backend, preloaded content, welcome modal and tour
 tests/    vitest: PRD acceptance criteria on the domain and the API
 ```
 

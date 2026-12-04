@@ -15,7 +15,6 @@ A local-first, document-first learning workspace. The source of truth for behavi
   - `mirror.ts`: optional Markdown mirror of the inked notes (`KE_MARKDOWN_DIR`).
   - `profile.ts`: the learner profile, read from `learner_profile.md` in the data folder.
   - `ai/`: `prompts.ts` (all prompt text, plus a generic `DEFAULT_LEARNER_PROFILE`), `anthropic.ts`, and `demo.ts`.
-- `demo/` is the interactive demo: the real UI with an in-browser backend (see "Interactive demo" below).
 - `src/` is the React 19 UI.
   - `DocPage.tsx` owns document state and every action; saves are debounced by 300ms.
   - `components/Block.tsx` renders the block tree.
@@ -45,7 +44,6 @@ The PRD is the single source of truth for product behaviour; this file doesn't r
 ## Commands
 
 - `npm test` runs vitest. `npm run typecheck` runs `tsc --noEmit`. Run both before you report a change as done.
-- `npm run build:demo` builds the demo into `docs/demo/index.html`; `npm run dev:demo` serves it on :5193.
 - `npm run dev` starts the API on :5175 and Vite on :5173, which proxies `/api`. `npm start` builds and then serves on :5175.
 - Environment variables:
   - `KE_PROVIDER=demo` uses offline placeholder content, so no API key is needed.
@@ -83,16 +81,13 @@ Base doc updates on the code diff and on the running page, not on memory.
 
 ### Interactive demo
 
-The README links a public demo at https://shuyangl.com/knowledge_explorer/demo/. `npm run build:demo` writes it as a single self-contained file, `docs/demo/index.html`, which is committed. GitHub Pages serves the `docs/` folder from `main` as-is (no build on GitHub; `docs/.nojekyll` turns off Jekyll), so the demo updates when a PR that contains a rebuilt file merges. The design mockups are served the same way, under `/knowledge_explorer/design/`.
-- `demo/backend.ts` answers the app's `/api` calls in the browser, mirroring `server/app.ts`. When an API route or its shapes change, change it here too.
-- `demo/content.json` is the preloaded content (English only). `tests/demo.test.ts` checks that every suggestion in it has a prepared block.
-- `demo/tour.ts` holds the welcome modal and the guided tour. It finds elements by the real UI's class names, dialog labels and button text. When those change, update its selectors.
+The README links a public demo at https://shuyangl.com/knowledge_explorer/demo/. It's `docs/demo/index.html`: one self-contained HTML page with preloaded content and an onboarding tour. GitHub Pages serves the `docs/` folder from `main` as-is (`docs/.nojekyll` turns off Jekyll), so it goes live when the PR that changes it merges. The design mockups are served the same way, under `/knowledge_explorer/design/`.
 
-When a PR changes the UI or the API, update the demo on the same branch:
-1. Run `npm run build:demo`, open `docs/demo/index.html` in a browser, take the whole tour, and check the console for errors. Fix `demo/` if anything broke.
-2. Commit the rebuilt `docs/demo/index.html`. Don't edit it by hand; it's generated.
-3. If the start view changed, retake `docs/images/demo.png` (1440×900 at 2×, after "Skip, just explore" → "Build outline") and commit it on the branch.
-4. Note the demo update in the PR description.
+The demo isn't built from the app's code. When a change alters what a visitor would see or do, regenerate it from scratch on the same branch:
+1. Learn the app as it now works: read the PRD and `docs/design/`, and try the changed flows on a test instance (see "Test instance"). For realistic content, ask the developer which running app or topic to borrow from, and only read it; don't change their notes.
+2. Write a new `docs/demo/index.html` from scratch: an interactive copy of the app with preloaded content, plus an onboarding tour that explains the app's logic (a welcome screen, about 10 short steps where the visitor does each key action, and an end screen). Everything in English. No server, no external requests except pinned CDN libraries if needed.
+3. Check it against the real app, then walk the whole tour in a browser at desktop and phone widths and check the console for errors.
+4. If the start view changed, retake `docs/images/demo.png` and commit it with the page.
 
 ## Git
 
