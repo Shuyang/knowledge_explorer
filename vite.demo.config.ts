@@ -33,7 +33,9 @@ function singleFile(): Plugin {
       for (const [name, f] of Object.entries(bundle)) {
         if (f.type === "chunk") {
           const tag = new RegExp(`<script[^>]*src="[^"]*${esc(name)}"[^>]*></script>`);
-          src = src.replace(tag, () => `<script type="module">${f.code.replace(/<\/script/gi, "<\\/script")}</script>`);
+          // A literal U+FFFD (used by a library's entity decoder) is written as its escape, which means the same in JS.
+          const code = f.code.replace(/<\/script/gi, "<\\/script").replace(/�/g, "\\uFFFD");
+          src = src.replace(tag, () => `<script type="module">${code}</script>`);
           delete bundle[name];
         } else if (name.endsWith(".css")) {
           const tag = new RegExp(`<link[^>]*href="[^"]*${esc(name)}"[^>]*>`);
