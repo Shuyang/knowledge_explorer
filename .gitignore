@@ -1,6 +1,5 @@
 node_modules/
 dist/
-dist-demo/
 data/
 .DS_Store
 *.log

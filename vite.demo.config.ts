@@ -3,8 +3,9 @@ import react from "@vitejs/plugin-react";
 
 /**
  * The interactive demo: the real UI (src/) with an in-browser backend (demo/),
- * built into one self-contained file, dist-demo/index.html, that runs with no
- * server. `npm run build:demo` builds it; `npm run dev:demo` serves it locally.
+ * built into one self-contained file, docs/demo/index.html, that runs with no
+ * server. GitHub Pages serves it from docs/ on main, so the built file is committed.
+ * `npm run build:demo` builds it; `npm run dev:demo` serves it locally.
  */
 
 /** Browsers that run the demo all load woff2, so drop KaTeX's woff/ttf fallbacks rather than inline them too. */
@@ -55,7 +56,7 @@ export default defineConfig({
   plugins: [react(), woff2Only(), singleFile()],
   server: { port: 5193 },
   build: {
-    outDir: "../dist-demo",
+    outDir: "../docs/demo",
     emptyOutDir: true,
     assetsInlineLimit: Number.MAX_SAFE_INTEGER,
     cssCodeSplit: false,

@@ -1,12 +1,12 @@
 # Knowledge Explorer
 
-A document-first learning workspace: start with a topic, get a short outline, grow it one block at a time, and **ink** the blocks you want to keep as notes. This is the MVP described in [`docs/knowledge_explorer_prd.md`](docs/knowledge_explorer_prd.md), following the UX in [`docs/design/`](docs/design/DESIGN.md).
+A document-first learning workspace: start with a topic, get a short outline, grow it one block at a time, and **ink** the blocks you want to keep as notes. This is the MVP described in [`docs/knowledge_explorer_prd.md`](docs/knowledge_explorer_prd.md), following the UX in [`docs/design/`](docs/design/DESIGN.md) ([view the screen mockups](https://shuyangl.com/knowledge_explorer/design/)).
 
 Everything is stored on this machine, as JSON files in `./data/`. There are no accounts and no cloud sync.
 
-**[Try the interactive demo →](https://claude.ai/artifact/WDbXS2KuS2E8oGL4WtM5Se)** It runs in the browser with nothing to install. It's the real app's interface, with content the app generated earlier preloaded, and a short guided tour walks you through it.
+**[Try the interactive demo →](https://shuyangl.com/knowledge_explorer/demo/)** It runs in the browser with nothing to install. It's the real app's interface, with content the app generated earlier preloaded, and a short guided tour walks you through it.
 
-[![Knowledge Explorer demo: an "ML Optimizer" topic with its outline in the sidebar and section bodies as summary tables](docs/images/demo.png)](https://claude.ai/artifact/WDbXS2KuS2E8oGL4WtM5Se)
+[![Knowledge Explorer demo: an "ML Optimizer" topic with its outline in the sidebar and section bodies as summary tables](docs/images/demo.png)](https://shuyangl.com/knowledge_explorer/demo/)
 
 ## Run it
 
@@ -48,7 +48,7 @@ For development with hot reload, run `npm run dev` and open http://localhost:517
 KE_MARKDOWN_DIR=~/notes npm run dev
 ```
 
-**Interactive demo:** `npm run build:demo` builds the demo into a single file, `dist-demo/index.html`, that runs with no server. `npm run dev:demo` serves it with hot reload on http://localhost:5193. The demo is the real UI from `src/`. Its `/api` calls are answered in the browser by `demo/backend.ts`, using content the app generated earlier (`demo/content.json`). Anything that wasn't prepared gets a labelled placeholder. The welcome modal and guided tour are in `demo/tour.ts`.
+**Interactive demo:** `npm run build:demo` builds the demo into a single file, `docs/demo/index.html`, that runs with no server. It's committed, and GitHub Pages serves the `docs/` folder from `main`, so the demo (and the design mockups) are online once a PR merges. `npm run dev:demo` serves it with hot reload on http://localhost:5193. The demo is the real UI from `src/`. Its `/api` calls are answered in the browser by `demo/backend.ts`, using content the app generated earlier (`demo/content.json`). Anything that wasn't prepared gets a labelled placeholder. The welcome modal and guided tour are in `demo/tour.ts`.
 
 ## How it works
 
