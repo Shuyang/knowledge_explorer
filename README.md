@@ -32,7 +32,7 @@ For development with hot reload, run `npm run dev` and open http://localhost:517
 | `UNFOLD_MARKDOWN_DIR` | – | Optional. Keeps a Markdown copy of your inked notes in this folder (see below). |
 | `UNFOLD_PORT` | `5175` | Server port. The server binds to 127.0.0.1 only. |
 
-The app used to be called Knowledge Explorer. The old `KE_*` names still work for each variable, JSON exports from that time still import, and an existing mirror folder's `.knowledge-explorer.json` is taken over on the next sync.
+The app used to be called Knowledge Explorer. JSON exports from that time still import, and an existing mirror folder's `.knowledge-explorer.json` is taken over on the next sync.
 
 **AI:** With credentials, the app calls Claude through the Anthropic SDK, using structured JSON output and server-side refusal fallback (`fallbacks: "default"`). Without credentials, an **offline demo provider** writes clearly labelled placeholder text, so you can try every interaction without network access. Export always works offline.
 

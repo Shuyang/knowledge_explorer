@@ -3,14 +3,12 @@ import { join, resolve } from "node:path";
 import { createApp } from "./app.ts";
 import { createProvider } from "./ai/index.ts";
 import { learnerProfile } from "./profile.ts";
-import { env } from "./env.ts";
 
 const expandHome = (p: string) => (p === "~" || p.startsWith("~/") ? join(homedir(), p.slice(1)) : p);
 
-const port = Number(env("PORT") ?? 5175);
-const dataDir = resolve(env("DATA_DIR") ?? "data");
-const mirrorEnv = env("MARKDOWN_DIR");
-const markdownDir = mirrorEnv ? resolve(expandHome(mirrorEnv)) : undefined;
+const port = Number(process.env.UNFOLD_PORT ?? 5175);
+const dataDir = resolve(process.env.UNFOLD_DATA_DIR ?? "data");
+const markdownDir = process.env.UNFOLD_MARKDOWN_DIR ? resolve(expandHome(process.env.UNFOLD_MARKDOWN_DIR)) : undefined;
 const profile = await learnerProfile(dataDir);
 const provider = createProvider(profile.read);
 const prod = process.env.NODE_ENV === "production";
