@@ -4,7 +4,7 @@ A document-first learning workspace: start with a topic, get a short outline, gr
 
 Everything is stored on this machine, as JSON files in `./data/`. There are no accounts and no cloud sync.
 
-**[Try the interactive demo →](https://claude.ai/artifact/WDbXS2KuS2E8oGL4WtM5Se)** It runs in the browser with nothing to install. Its content was generated earlier by the real app and is preloaded, and a short guided tour walks you through it.
+**[Try the interactive demo →](https://claude.ai/artifact/WDbXS2KuS2E8oGL4WtM5Se)** It runs in the browser with nothing to install. It's the real app's interface, with content the app generated earlier preloaded, and a short guided tour walks you through it.
 
 [![Knowledge Explorer demo: an "ML Optimizer" topic with its outline in the sidebar and section bodies as summary tables](docs/images/demo.png)](https://claude.ai/artifact/WDbXS2KuS2E8oGL4WtM5Se)
 
@@ -48,6 +48,8 @@ For development with hot reload, run `npm run dev` and open http://localhost:517
 KE_MARKDOWN_DIR=~/notes npm run dev
 ```
 
+**Interactive demo:** `npm run build:demo` builds the demo into a single file, `dist-demo/index.html`, that runs with no server. `npm run dev:demo` serves it with hot reload on http://localhost:5193. The demo is the real UI from `src/`. Its `/api` calls are answered in the browser by `demo/backend.ts`, using content the app generated earlier (`demo/content.json`). Anything that wasn't prepared gets a labelled placeholder. The welcome modal and guided tour are in `demo/tour.ts`.
+
 ## How it works
 
 - **Lifecycle:** *Generated → Draft → Inked.* Generated content lives only in the server-side cache (`data/cache/`), never in a document, so it can't appear in the UI, in counts, or overwrite anything. Showing a cached block moves it into the document as Draft. Inking is explicit and per block.
@@ -63,6 +65,7 @@ KE_MARKDOWN_DIR=~/notes npm run dev
 shared/   domain model + pure operations (ink rules, move, delete, validate), context building, export/import
 server/   Express API, JSON file store, Generated cache + background prefetch, AI providers (Claude, demo)
 src/      React UI (start page, document page, side peek, dialogs)
+demo/     interactive demo: in-browser backend, preloaded content, welcome modal and tour
 tests/    vitest: PRD acceptance criteria on the domain and the API
 ```
 

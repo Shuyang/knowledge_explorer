@@ -15,6 +15,7 @@ A local-first, document-first learning workspace. The source of truth for behavi
   - `mirror.ts`: optional Markdown mirror of the inked notes (`KE_MARKDOWN_DIR`).
   - `profile.ts`: the learner profile, read from `learner_profile.md` in the data folder.
   - `ai/`: `prompts.ts` (all prompt text, plus a generic `DEFAULT_LEARNER_PROFILE`), `anthropic.ts`, and `demo.ts`.
+- `demo/` is the interactive demo: the real UI with an in-browser backend (see "Interactive demo" below).
 - `src/` is the React 19 UI.
   - `DocPage.tsx` owns document state and every action; saves are debounced by 300ms.
   - `components/Block.tsx` renders the block tree.
@@ -44,6 +45,7 @@ The PRD is the single source of truth for product behaviour; this file doesn't r
 ## Commands
 
 - `npm test` runs vitest. `npm run typecheck` runs `tsc --noEmit`. Run both before you report a change as done.
+- `npm run build:demo` builds the demo into `dist-demo/index.html`; `npm run dev:demo` serves it on :5193.
 - `npm run dev` starts the API on :5175 and Vite on :5173, which proxies `/api`. `npm start` builds and then serves on :5175.
 - Environment variables:
   - `KE_PROVIDER=demo` uses offline placeholder content, so no API key is needed.
@@ -74,9 +76,23 @@ When a change alters UI behaviour, interaction, or scope, update the matching do
 - `docs/knowledge_explorer_prd.md` for requirements, scope, and acceptance criteria;
 - `docs/design/DESIGN.md` and `07-interaction-spec.html` for interaction rules;
 - the affected page mockup (`01-06*.html`) when a page's layout changes;
-- `README.md` when running instructions or "How it works" change.
+- `README.md` when running instructions or "How it works" change;
+- the interactive demo (see below) when what a visitor would see or do in it changes.
 
 Base doc updates on the code diff and on the running page, not on memory.
+
+### Interactive demo
+
+The README links a public demo at https://claude.ai/artifact/WDbXS2KuS2E8oGL4WtM5Se. It's built from this repo: `npm run build:demo` writes a single self-contained file, `dist-demo/index.html`.
+- `demo/backend.ts` answers the app's `/api` calls in the browser, mirroring `server/app.ts`. When an API route or its shapes change, change it here too.
+- `demo/content.json` is the preloaded content (English only). `tests/demo.test.ts` checks that every suggestion in it has a prepared block.
+- `demo/tour.ts` holds the welcome modal and the guided tour. It finds elements by the real UI's class names, dialog labels and button text. When those change, update its selectors.
+
+When a PR changes the UI or the API, update the demo as part of opening it:
+1. Run `npm run build:demo`, open `dist-demo/index.html` in a browser, take the whole tour, and check the console for errors.
+2. Republish `dist-demo/index.html` to the **same URL** with the Artifact tool, so the README link keeps working.
+3. If the start view changed, retake `docs/images/demo.png` (1440×900 at 2×, after "Skip, just explore" → "Build outline") and commit it on the branch.
+4. Note the demo update in the PR description.
 
 ## Git
 

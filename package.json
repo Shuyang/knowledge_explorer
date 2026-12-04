@@ -8,7 +8,9 @@
     "dev": "concurrently -k -n server,web -c blue,green \"npm:dev:server\" \"npm:dev:web\"",
     "dev:server": "tsx watch server/index.ts",
     "dev:web": "vite",
+    "dev:demo": "vite --config vite.demo.config.ts",
     "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "build:demo": "tsc --noEmit -p tsconfig.json && vite build --config vite.demo.config.ts",
     "start": "npm run build && NODE_ENV=production tsx server/index.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json"
